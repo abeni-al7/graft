@@ -21,6 +21,8 @@ REGISTRY_URL = "https://registry.npmjs.org/"
 MAX_DOCUMENT_BYTES = 96 * 1024 * 1024
 SUMMARY_MAX_AGE = 24 * 3600
 INSTALL_SCRIPTS = ("preinstall", "install", "postinstall")
+# Part of the cache key: bump it whenever the packed shape changes, so old entries are ignored.
+CACHE_KIND = "registry:2"
 
 # npm's naming rules, relaxed to allow the capital letters that old packages still have.
 _NAME = re.compile(r"^(?:@[a-z0-9][a-z0-9._~-]*/)?[A-Za-z0-9_~-][A-Za-z0-9._~-]*$")
@@ -49,7 +51,7 @@ class Registry:
 
     async def summary(self, name: str, needs: set[str] = frozenset()) -> dict[str, Any]:
         """The reduced document for a package, fetched again if it lacks any version in needs."""
-        packed = await self._cache.get("registry", name, SUMMARY_MAX_AGE)
+        packed = await self._cache.get(CACHE_KIND, name, SUMMARY_MAX_AGE)
         cached = unpack(packed) if packed is not None else None
         if cached is not None and (cached.get("missing") or needs <= cached["versions"].keys()):
             return cached
@@ -68,7 +70,7 @@ class Registry:
                     async with self._client.stream("GET", url) as response:
                         if response.status_code == 404:
                             summary = {"name": name, "missing": True}
-                            await self._cache.put("registry", name, pack(summary))
+                            await self._cache.put(CACHE_KIND, name, pack(summary))
                             return summary
                         if response.status_code != 200:
                             raise RegistryError(
@@ -86,7 +88,7 @@ class Registry:
                     raise RegistryError(f"Couldn't reach the registry for {name}.") from exc
                 buffer.seek(0)
                 summary = await asyncio.to_thread(reduce_document, name, buffer)
-        await self._cache.put("registry", name, pack(summary))
+        await self._cache.put(CACHE_KIND, name, pack(summary))
         return summary
 
 

@@ -13,8 +13,8 @@ def text(report: dict[str, Any], show_all: bool = False) -> str:
         lines.append(f"{mark} {_title(change)}{_dev(change)}")
         if len(change["path"]) > 1:
             lines.append(f"    via {' > '.join(change['path'][:-1])}")
-        for reason in change["reasons"]:
-            lines.append(f"    {reason}")
+        if change["reasons"]:
+            lines.append(f"    {hijack_line(change['reasons'])}")
         for signal in change["signals"]:
             if signal["level"] in ("review", "block") or show_all:
                 lines.append(f"    {LEVEL_MARKS[signal['level']]} {signal['title']}")
@@ -41,7 +41,8 @@ def markdown(report: dict[str, Any]) -> str:
         out += ["| | Package | Change | Why it's here | What to check |", "|---|---|---|---|---|"]
         for change in flagged:
             checks = [s["title"] for s in change["signals"] if s["level"] in ("review", "block")]
-            checks += change["reasons"]
+            if change["reasons"]:
+                checks.insert(0, f"**{hijack_line(change['reasons'])}**")
             via = " > ".join(f"`{p}`" for p in change["path"][:-1]) or "direct dependency"
             out.append(
                 f"| {LEVEL_MARKS[change['level']]} | `{change['name']}` | {_versions(change)} "
@@ -52,6 +53,11 @@ def markdown(report: dict[str, Any]) -> str:
         out += [f"> {e}" for e in report["errors"]] + [""]
     out.append("<sub>Checked against the npm registry and OSV by Graft.</sub>")
     return "\n".join(out) + "\n"
+
+
+def hijack_line(reasons: list[str]) -> str:
+    joined = "; ".join(r[0].lower() + r[1:] for r in reasons)
+    return f"Matches the pattern of a hijacked release: {joined}."
 
 
 def _shown(report: dict[str, Any], show_all: bool) -> list[dict[str, Any]]:

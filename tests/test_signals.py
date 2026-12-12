@@ -66,7 +66,10 @@ def test_hijacked_release_is_blocked_with_every_signal_named():
     assert "Provenance dropped" in titles
     assert "New install script" in titles
     assert "Published 5 hours ago" in titles
-    assert any("hijacked release" in r for r in result.reasons)
+    assert result.reasons == [
+        "Provenance dropped and a new install script",
+        "A version only hours old that runs a new install script",
+    ]
 
 
 def test_routine_patch_is_quiet():

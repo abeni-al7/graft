@@ -37,7 +37,8 @@ class Checked:
     change: Change
     level: str = "good"
     signals: list[Signal] = field(default_factory=list)
-    reasons: list[str] = field(default_factory=list)  # why the level was escalated
+    # Signal combinations that escalated the level to block, in plain words.
+    reasons: list[str] = field(default_factory=list)
     cells: dict[str, str] = field(default_factory=dict)  # cell -> fired, clear, unchecked
     facts: dict[str, Any] = field(default_factory=dict)
     advisories: list[dict[str, Any]] = field(default_factory=list)
@@ -272,15 +273,6 @@ def _earlier_publishers(summary: dict, current: dict) -> set[str]:
 
 def _age_signals(result: Checked, current: dict, summary: dict, now: datetime) -> None:
     published = _parse_time(current.get("time"))
-    if published and now - published < FRESH_VERSION:
-        result.signals.append(
-            Signal(
-                "age",
-                "review",
-                f"Published {_ago(now - published)} ago",
-                "Most hijacked versions are found and removed within a few days of release.",
-            )
-        )
     created = _parse_time(summary.get("created"))
     if created and now - created < NEW_PACKAGE:
         result.signals.append(
@@ -289,6 +281,17 @@ def _age_signals(result: Checked, current: dict, summary: dict, now: datetime) -
                 "review",
                 f"Package created {_ago(now - created)} ago",
                 "A brand new package name. Check it isn't a lookalike of the one you meant.",
+            )
+        )
+        if published and published - created < timedelta(hours=1):
+            return  # its first version: the creation date already says how old it is
+    if published and now - published < FRESH_VERSION:
+        result.signals.append(
+            Signal(
+                "age",
+                "review",
+                f"Published {_ago(now - published)} ago",
+                "Most hijacked versions are found and removed within a few days of release.",
             )
         )
 
@@ -307,7 +310,7 @@ def _finish(result: Checked) -> Checked:
     fired = {s.cell for s in result.signals if s.level == "review"}
     for cells, reason in COMBINATIONS:
         if cells <= fired:
-            result.reasons.append(reason + ": the pattern of a hijacked release.")
+            result.reasons.append(reason)
             level = "block"
     result.level = level
     return result
