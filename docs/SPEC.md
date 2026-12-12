@@ -32,7 +32,7 @@ Engineers reviewing dependency updates, including the Dependabot and Renovate pu
 - Lockfiles are parsed and analysed but never stored. Only public registry metadata and OSV advisories are cached.
 - Packages that don't resolve from registry.npmjs.org (private registries, git and file dependencies) are never looked up on the public registry, so private package names don't leak. They are reported as "not checked".
 - The hosted API only ever connects to registry.npmjs.org and api.osv.dev. Package names are validated against npm's naming rules before they're used in a URL.
-- Registry metadata is reduced to the fields Graft uses before it's cached. A full npm document can be over 7 MB (react); the cached summary is a few kilobytes.
+- Registry metadata is reduced to the fields Graft uses before it's cached. A full npm document can be over 7 MB (react); its cached summary is about 200 KB, and most packages come to a few kilobytes.
 - The CLI works with no server: it talks to the registry and OSV directly and caches on disk.
 - Publisher names are shown; email addresses from the registry are dropped and never stored.
 

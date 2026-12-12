@@ -1,0 +1,59 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+      wrap:
+        specifier: npm:string-wrap@^1.0.0
+        version: string-wrap@1.0.0
+      local-lib:
+        specifier: link:../local-lib
+        version: link:../local-lib
+    devDependencies:
+      vitest:
+        specifier: ^1.0.0
+        version: 1.0.0
+
+packages:
+
+  '@scope/util@2.0.0':
+    resolution: {integrity: sha512-a}
+
+  react-dom@18.2.0:
+    resolution: {integrity: sha512-b}
+    peerDependencies:
+      react: ^18.2.0
+
+  react@18.2.0:
+    resolution: {integrity: sha512-c}
+
+  string-wrap@1.0.0:
+    resolution: {integrity: sha512-d}
+
+  vitest@1.0.0:
+    resolution: {tarball: https://npm.example.com/vitest/-/vitest-1.0.0.tgz}
+
+snapshots:
+
+  '@scope/util@2.0.0': {}
+
+  react-dom@18.2.0(react@18.2.0):
+    dependencies:
+      react: 18.2.0
+      '@scope/util': 2.0.0
+
+  react@18.2.0: {}
+
+  string-wrap@1.0.0: {}
+
+  vitest@1.0.0:
+    dependencies:
+      '@scope/util': 2.0.0

@@ -1,0 +1,58 @@
+{
+  "name": "shop",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "shop",
+      "workspaces": ["packages/admin"],
+      "dependencies": { "left-pad": "^1.3.0", "router": "^1.0.0" },
+      "devDependencies": { "tester": "^2.0.0" }
+    },
+    "packages/admin": {
+      "name": "admin",
+      "dependencies": { "router": "^2.0.0" }
+    },
+    "node_modules/admin": { "resolved": "packages/admin", "link": true },
+    "node_modules/left-pad": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/left-pad/-/left-pad-1.3.0.tgz",
+      "integrity": "sha512-a"
+    },
+    "node_modules/router": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/router/-/router-1.0.0.tgz",
+      "integrity": "sha512-b",
+      "dependencies": { "path-util": "^1.0.0" }
+    },
+    "node_modules/path-util": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/path-util/-/path-util-1.0.0.tgz",
+      "integrity": "sha512-c"
+    },
+    "packages/admin/node_modules/router": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/router/-/router-2.0.0.tgz",
+      "integrity": "sha512-d",
+      "dependencies": { "path-util": "^2.0.0" }
+    },
+    "packages/admin/node_modules/path-util": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/path-util/-/path-util-2.0.0.tgz",
+      "integrity": "sha512-e"
+    },
+    "node_modules/tester": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/tester/-/tester-2.0.0.tgz",
+      "integrity": "sha512-f",
+      "dev": true,
+      "dependencies": { "string-helper": "^1.0.0" }
+    },
+    "node_modules/tester/node_modules/string-helper": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/string-helper/-/string-helper-1.0.0.tgz",
+      "integrity": "sha512-g",
+      "dev": true
+    }
+  }
+}
