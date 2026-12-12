@@ -9,6 +9,13 @@
   --rule-strong: #93a29d;
   --blank: #7f8c88;      /* outlines of empty sticker cells: 3.5:1 on white, 3.2:1 on the selected tint */
   --stock: #f1f5f3;      /* fill of an empty sticker cell */
+  --selected: #eef5f2;   /* the selected label row */
+  --drop: #e4f0ec;       /* a file dragged over the drop zone */
+  --hold-fill: #fdf3f2;  /* behind the hijack-pattern notice */
+  --warn-fill: #fff6ec;  /* behind a warning that is not a block */
+  --script-print: #9a4d00; /* script orange dark enough for text on white */
+  --age-print: #6b5400;  /* age yellow dark enough for text on white */
+  --age-edge: #d9ac10;   /* the edge of an age sticker on white */
   --tint: #f3f6f5;
 
   /* The pharmacy rail. */
@@ -29,7 +36,7 @@
   --advisory-ink: #ffffff;
   --origin: #17201d;     /* black: where it came from */
   --origin-ink: #ffffff;
-  --block: #c42b21;      /* red: hold it back. Used for nothing else. */
+  --block: #c42b21;      /* red: hold it back. Every red thing on screen means block. */
   --block-ink: #ffffff;
   --go: #0b5a46;
 

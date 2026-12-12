@@ -34,11 +34,16 @@ export function App() {
   const [inputs, setInputs] = useState<{ head: LockfileInput; base: LockfileInput | null } | null>(null)
   const [exampleId, setExampleId] = useState<string>('')
   const [selected, setSelected] = useState<string | null>(null)
+  // Each package's evidence starts at its label, not where the last one was scrolled to.
+  const panelRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<Status>(null)
   const [error, setError] = useState<string | null>(null)
   const [comparing, setComparing] = useState(false)
   const [prUrl, setPrUrl] = useState('')
   const [tab, setTab] = useState<Tab>('evidence')
+  useEffect(() => {
+    panelRef.current?.scrollTo({ top: 0 })
+  }, [selected, tab, report])
   const abort = useRef<AbortController | null>(null)
   const inspectorRef = useRef<HTMLElement>(null)
 
@@ -258,7 +263,7 @@ export function App() {
               </button>
             ))}
           </div>
-          <div className="tab-panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+          <div ref={panelRef} className="tab-panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
             {tab === 'evidence' ? <Inspector change={current} /> : report && <CommentPanel report={report} />}
           </div>
         </aside>

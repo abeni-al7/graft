@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T06:24:59+00:00",
+  "title": "Design System: Graft",
+  "extensions": {
+    "colorMeta": {
+      "counter": {
+        "role": "neutral",
+        "displayName": "Counter Grey",
+        "canonical": "#e6ecea",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232625",
+          "#3f4342",
+          "#5d6261",
+          "#7e8482",
+          "#a1a6a5",
+          "#c6cac9",
+          "#ecefee"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#17201d",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3c4441",
+          "#5a6460",
+          "#7a8581",
+          "#9da8a4",
+          "#c3cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4b5753",
+        "tonalRamp": [
+          "#090c0b",
+          "#212625",
+          "#3c4441",
+          "#586460",
+          "#798681",
+          "#9ca8a4",
+          "#c2ccc8",
+          "#e9f0ee"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#6c7975",
+        "tonalRamp": [
+          "#090c0b",
+          "#212625",
+          "#3b4442",
+          "#586461",
+          "#798682",
+          "#9ba8a4",
+          "#c1ccc9",
+          "#e9f0ee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c5d0cc",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222625",
+          "#3d4441",
+          "#5a6460",
+          "#7b8581",
+          "#9ea8a4",
+          "#c3cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#93a29d",
+        "tonalRamp": [
+          "#090c0b",
+          "#202725",
+          "#3b4541",
+          "#576560",
+          "#788681",
+          "#9aa9a4",
+          "#c1ccc8",
+          "#e9f1ee"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#f3f6f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242525",
+          "#414242",
+          "#5f6261",
+          "#808382",
+          "#a3a6a5",
+          "#c7cac9",
+          "#edefee"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected Tint",
+        "canonical": "#eef5f2",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232625",
+          "#3f4341",
+          "#5d6360",
+          "#7e8481",
+          "#a0a7a4",
+          "#c5cac8",
+          "#ecefee"
+        ]
+      },
+      "drop": {
+        "role": "neutral",
+        "displayName": "Drop Tint",
+        "canonical": "#e4f0ec",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3d4441",
+          "#5a6461",
+          "#7a8582",
+          "#9da8a4",
+          "#c3cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "stock": {
+        "role": "neutral",
+        "displayName": "Unprinted Stock",
+        "canonical": "#f1f5f3",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242525",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a2a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "blank": {
+        "role": "neutral",
+        "displayName": "Blank Stroke",
+        "canonical": "#7f8c88",
+        "tonalRamp": [
+          "#090c0b",
+          "#212625",
+          "#3b4442",
+          "#586461",
+          "#798682",
+          "#9ca8a4",
+          "#c2ccc9",
+          "#e9f0ee"
+        ]
+      },
+      "rail": {
+        "role": "primary",
+        "displayName": "Pharmacy Rail Green",
+        "canonical": "#0b5a46",
+        "tonalRamp": [
+          "#020e0a",
+          "#0c2c22",
+          "#1a4c3d",
+          "#2a6f5b",
+          "#4d927b",
+          "#73b59e",
+          "#a5d6c4",
+          "#d6f8ea"
+        ]
+      },
+      "rail-deep": {
+        "role": "primary",
+        "displayName": "Rail Deep",
+        "canonical": "#084535",
+        "tonalRamp": [
+          "#040e0a",
+          "#122a22",
+          "#244b3e",
+          "#386d5c",
+          "#598f7c",
+          "#7eb29f",
+          "#acd4c4",
+          "#daf6eb"
+        ]
+      },
+      "rail-ink": {
+        "role": "primary",
+        "displayName": "Rail Ink",
+        "canonical": "#f1f7f4",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232624",
+          "#3f4341",
+          "#5e6360",
+          "#7e8481",
+          "#a1a6a4",
+          "#c6cac8",
+          "#ecefee"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "primary",
+        "displayName": "Rail Ink Muted",
+        "canonical": "#b9d6cc",
+        "tonalRamp": [
+          "#070d0b",
+          "#1c2824",
+          "#344741",
+          "#4e685f",
+          "#6e8980",
+          "#91aca3",
+          "#bacfc7",
+          "#e4f2ed"
+        ]
+      },
+      "rail-line": {
+        "role": "primary",
+        "displayName": "Rail Line",
+        "canonical": "#2c7764",
+        "tonalRamp": [
+          "#020e0a",
+          "#092c23",
+          "#174c3f",
+          "#25705d",
+          "#49927e",
+          "#70b5a1",
+          "#a2d6c6",
+          "#d4f8ec"
+        ]
+      },
+      "age": {
+        "role": "secondary",
+        "displayName": "Age Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#130900",
+          "#352100",
+          "#5a3c00",
+          "#835a00",
+          "#a77c00",
+          "#c9a000",
+          "#e6c66a",
+          "#ffedb0"
+        ]
+      },
+      "age-ink": {
+        "role": "secondary",
+        "displayName": "Age Ink",
+        "canonical": "#2b2300",
+        "tonalRamp": [
+          "#0d0b05",
+          "#292515",
+          "#484229",
+          "#6a613e",
+          "#8b835e",
+          "#aea681",
+          "#d0caae",
+          "#f3efdb"
+        ]
+      },
+      "age-print": {
+        "role": "secondary",
+        "displayName": "Age Print",
+        "canonical": "#6b5400",
+        "tonalRamp": [
+          "#100a01",
+          "#2e2404",
+          "#50400b",
+          "#755e15",
+          "#98803a",
+          "#baa361",
+          "#dac897",
+          "#faeecc"
+        ]
+      },
+      "age-edge": {
+        "role": "secondary",
+        "displayName": "Age Edge",
+        "canonical": "#d9ac10",
+        "tonalRamp": [
+          "#130900",
+          "#352100",
+          "#5a3c00",
+          "#835900",
+          "#a77b00",
+          "#ca9f03",
+          "#e6c670",
+          "#ffedb4"
+        ]
+      },
+      "script": {
+        "role": "secondary",
+        "displayName": "Script Orange",
+        "canonical": "#f5902b",
+        "tonalRamp": [
+          "#190500",
+          "#411700",
+          "#6e2c00",
+          "#9f4200",
+          "#c66500",
+          "#ea8a2b",
+          "#ffb679",
+          "#ffe2b9"
+        ]
+      },
+      "script-ink": {
+        "role": "secondary",
+        "displayName": "Script Ink",
+        "canonical": "#2d1700",
+        "tonalRamp": [
+          "#100a05",
+          "#2e2217",
+          "#513e2c",
+          "#755c42",
+          "#987c62",
+          "#bb9f85",
+          "#dbc5b0",
+          "#fbebdd"
+        ]
+      },
+      "script-print": {
+        "role": "secondary",
+        "displayName": "Script Print",
+        "canonical": "#9a4d00",
+        "tonalRamp": [
+          "#170600",
+          "#3d1a00",
+          "#673100",
+          "#954a00",
+          "#bb6b2e",
+          "#df8f57",
+          "#f9ba90",
+          "#ffe4c7"
+        ]
+      },
+      "publisher": {
+        "role": "secondary",
+        "displayName": "Publisher Magenta",
+        "canonical": "#a8177e",
+        "tonalRamp": [
+          "#1b0111",
+          "#440531",
+          "#730d55",
+          "#a6187c",
+          "#ce439f",
+          "#f36cc2",
+          "#ffa1e1",
+          "#ffd4ff"
+        ]
+      },
+      "advisory": {
+        "role": "secondary",
+        "displayName": "Advisory Blue",
+        "canonical": "#1f6fb2",
+        "tonalRamp": [
+          "#010c1b",
+          "#032644",
+          "#094473",
+          "#1264a5",
+          "#3b87cc",
+          "#63abef",
+          "#99cfff",
+          "#cef3ff"
+        ]
+      },
+      "origin": {
+        "role": "secondary",
+        "displayName": "Origin Black",
+        "canonical": "#17201d",
+        "tonalRamp": [
+          "#090c0b",
+          "#222625",
+          "#3c4441",
+          "#5a6460",
+          "#7a8581",
+          "#9da8a4",
+          "#c3cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "block": {
+        "role": "tertiary",
+        "displayName": "Hold Red",
+        "canonical": "#c42b21",
+        "tonalRamp": [
+          "#1e0101",
+          "#4b0503",
+          "#7d0e09",
+          "#b41913",
+          "#dd4538",
+          "#ff705f",
+          "#ffa594",
+          "#ffd7ca"
+        ]
+      },
+      "hold-fill": {
+        "role": "tertiary",
+        "displayName": "Hold Fill",
+        "canonical": "#fdf3f2",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282424",
+          "#464040",
+          "#675f5e",
+          "#89807f",
+          "#aba3a2",
+          "#cec7c6",
+          "#f2eded"
+        ]
+      },
+      "warn-fill": {
+        "role": "secondary",
+        "displayName": "Warning Fill",
+        "canonical": "#fff6ec",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282421",
+          "#46413b",
+          "#676057",
+          "#898178",
+          "#aca49b",
+          "#cec8c1",
+          "#f2eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict word only, condensed to 62% width; 1.375rem below 560px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The package name printed on the inspector dispensing label."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Verdict sentence and panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface and evidence text at normal width."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Versions, dates and counts in narrow tabular figures."
+      },
+      "sticker": {
+        "displayName": "Sticker",
+        "purpose": "Words on an auxiliary sticker."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column heads, label field captions and the label band."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stock-on-counter",
+        "value": "0 1px 2px rgb(23 32 29 / 0.08), 0 4px 12px rgb(23 32 29 / 0.06)",
+        "purpose": "The label list and inspector panels only; nothing inside a panel casts a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and the sticker stamp."
+      },
+      {
+        "name": "sticker-stamp",
+        "value": "420ms; from translateY(-5px) rotate(-6deg) scale(1.15) to none; 28ms stagger per row, capped at row 15; no opacity change",
+        "purpose": "Fired stickers land in their cells once per new report (cleared after 1300ms). Removed under prefers-reduced-motion."
+      },
+      {
+        "name": "row-hover",
+        "value": "background-color 120ms",
+        "purpose": "Label row hover tint."
+      },
+      {
+        "name": "meter",
+        "value": "transform 240ms; waiting state alternates scaleX(0.08) to scaleX(0.35) over 1.4s",
+        "purpose": "Progress meter in the verdict strip while a review runs. Under prefers-reduced-motion the waiting state does not animate and holds at scaleX(0.5)."
+      },
+      {
+        "name": "busy-dim",
+        "value": "opacity 200ms to 0.55",
+        "purpose": "Panels dim while a new review loads."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "short-words",
+        "value": "1100px",
+        "purpose": "At and below: 42px cells, short column words, label fields two by two."
+      },
+      {
+        "name": "stack",
+        "value": "900px",
+        "purpose": "At and below: rail wraps, verdict and panels stack, list scrolls within 62dvh."
+      },
+      {
+        "name": "legend",
+        "value": "560px",
+        "purpose": "At and below: change column dropped, 28px cells, legend line replaces column words."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Rail Review Button",
+      "kind": "button",
+      "refersTo": "button-rail",
+      "description": "The Review button set on the green rail: a pale label plate with green text.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-btn-rail\">Review</button><button class=\"ds-btn-rail-quiet\">Compare files</button></div>",
+      "css": ".ds-rail { display: flex; gap: 8px; padding: 10px 20px; background: #0b5a46; } .ds-btn-rail, .ds-btn-rail-quiet { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; font-weight: 650; cursor: pointer; } .ds-btn-rail { background: #f1f7f4; color: #0b5a46; border: 1px solid #f1f7f4; } .ds-btn-rail:hover { background: #ffffff; } .ds-btn-rail-quiet { background: transparent; color: #f1f7f4; border: 1px solid #2c7764; } .ds-btn-rail-quiet:hover { background: #084535; } .ds-rail :focus-visible { outline: 2px solid #f1f7f4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action on the counter, rail green.",
+      "html": "<button class=\"ds-btn-primary\">Compare lockfiles</button>",
+      "css": ".ds-btn-primary { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 6px; font-weight: 650; background: #0b5a46; border: 1px solid #0b5a46; color: #f1f7f4; cursor: pointer; } .ds-btn-primary:hover { background: #084535; } .ds-btn-primary:focus-visible { outline: 2px solid #17201d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary action on the counter: white stock with a strong rule stroke.",
+      "html": "<button class=\"ds-btn\">Write review comment</button>",
+      "css": ".ds-btn { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 6px; font-weight: 650; background: #ffffff; border: 1px solid #93a29d; color: #17201d; cursor: pointer; } .ds-btn:hover { background: #f3f6f5; } .ds-btn:focus-visible { outline: 2px solid #17201d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Filter",
+      "kind": "chip",
+      "refersTo": "segmented-on",
+      "description": "Needs a look / All changes switch; the chosen option is solid ink.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"false\">Needs a look <span>4</span></button><button role=\"radio\" aria-checked=\"true\">All changes <span>73</span></button></div>",
+      "css": ".ds-seg { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #93a29d; border-radius: 6px; } .ds-seg button { font: inherit; border: 0; background: transparent; padding: 5px 12px; min-height: 32px; border-radius: 4px; font-weight: 600; color: #4b5753; cursor: pointer; } .ds-seg button span { font-variant-numeric: tabular-nums; font-weight: 500; opacity: 0.85; } .ds-seg button[aria-checked='true'] { background: #17201d; color: #ffffff; } .ds-seg button:focus-visible { outline: 2px solid #17201d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Counter text field with a strong rule stroke that turns ink on focus.",
+      "html": "<label class=\"ds-search\"><input type=\"search\" placeholder=\"Filter by name\"></label>",
+      "css": ".ds-search { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1px solid #93a29d; border-radius: 6px; background: #ffffff; } .ds-search:focus-within { border-color: #17201d; } .ds-search input { font: inherit; border: 0; outline: none; background: transparent; color: #17201d; min-height: 34px; width: 180px; } .ds-search input::placeholder { color: #6c7975; }"
+    },
+    {
+      "name": "Sticker Column",
+      "kind": "custom",
+      "refersTo": "sticker-cell-publisher",
+      "description": "Fixed cells per signal: fired stickers in family colour, cleared checks as unprinted stock, blocking cells red with clipped corners, a dash where a check could not run.",
+      "html": "<div class=\"ds-cells\"><span class=\"ds-sticker ds-advisory\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/></svg></span><span class=\"ds-hollow\"></span><span class=\"ds-sticker ds-publisher\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 21a8 8 0 0 1 10.434-7.62\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/></svg></span><span class=\"ds-sticker ds-blocking\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 21a8 8 0 0 1 10.434-7.62\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/></svg></span><span class=\"ds-hollow\"></span><span class=\"ds-none\"></span></div>",
+      "css": ".ds-cells { display: grid; grid-template-columns: repeat(6, 54px); justify-items: center; align-items: center; height: 26px; } .ds-sticker { display: inline-grid; place-items: center; width: 30px; height: 21px; border-radius: 3px; } .ds-hollow { width: 30px; height: 21px; border-radius: 3px; border: 1px solid #7f8c88; background: #f1f5f3; box-sizing: border-box; } .ds-none { width: 8px; height: 1.5px; background: #7f8c88; } .ds-advisory { background: #1f6fb2; color: #ffffff; } .ds-publisher { background: #a8177e; color: #ffffff; } .ds-blocking { background: #c42b21; color: #ffffff; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px); } .ds-sticker { animation: ds-stamp 420ms cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-stamp { from { transform: translateY(-5px) rotate(-6deg) scale(1.15); } to { transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-sticker { animation: none; } }"
+    },
+    {
+      "name": "Auxiliary Sticker",
+      "kind": "custom",
+      "refersTo": "sticker-label-publisher",
+      "description": "Inspector sticker: white pictogram panel joined to a coloured word panel; notes print on white; block-level signals print red with clipped corners. Members of a blocking combination keep their family colour here by design.",
+      "html": "<div class=\"ds-stack\"><span class=\"ds-aux ds-aux-publisher\"><span class=\"ds-pict\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 21a8 8 0 0 1 10.434-7.62\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/></svg></span><span class=\"ds-words\">First release by this publisher</span></span><span class=\"ds-aux ds-aux-blocking\"><span class=\"ds-pict\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 21a8 8 0 0 1 10.434-7.62\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/></svg></span><span class=\"ds-words\">Publisher changed and install script added</span></span><span class=\"ds-aux ds-aux-note\"><span class=\"ds-pict\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/></svg></span><span class=\"ds-words\">Still affected: GHSA-27r3-jxmh-p828</span></span></div>",
+      "css": ".ds-stack { display: grid; gap: 10px; justify-items: start; } .ds-aux { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: inline-flex; align-items: stretch; overflow: hidden; border-radius: 3px; border: 1.5px solid currentColor; font-weight: 750; font-stretch: 72%; font-size: 0.8125rem; line-height: 1.35; } .ds-pict { display: grid; place-items: center; padding: 0 6px; background: #ffffff; } .ds-words { padding: 3px 10px 3px 8px; } .ds-aux-publisher { background: #a8177e; color: #ffffff; border-color: #a8177e; } .ds-aux-publisher .ds-pict { color: #a8177e; } .ds-aux-blocking { background: #c42b21; color: #ffffff; border-color: #c42b21; clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px); } .ds-aux-blocking .ds-pict { color: #c42b21; } .ds-aux-note { background: #ffffff; color: #1f6fb2; border-color: #1f6fb2; }"
+    },
+    {
+      "name": "Dispensing Label Head",
+      "kind": "card",
+      "refersTo": "label-band",
+      "description": "Inspector head: green band (red on a hold), the name, and four ruled fields with the replaced version struck.",
+      "html": "<header class=\"ds-dispense\"><div class=\"ds-band\"><span>Needs a look</span><span>Upgraded</span></div><h2>body-parser</h2><dl class=\"ds-fields\"><div><dt>Strength</dt><dd>1.20.3</dd></div><div><dt>Replaces</dt><dd><s>1.19.0</s></dd></div><div><dt>Supplied by</dt><dd>ulisesgascon</dd></div><div><dt>Dated</dt><dd>9 Sept 2024</dd></div></dl></header><header class=\"ds-dispense\"><div class=\"ds-band ds-hold\"><span>Hold back</span><span>Upgraded</span></div><h2>example-pkg</h2></header>",
+      "css": ".ds-dispense { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: grid; background: #ffffff; border-bottom: 1.5px solid #17201d; color: #17201d; margin-bottom: 12px; } .ds-band { display: flex; justify-content: space-between; padding: 6px 20px; background: #0b5a46; color: #f1f7f4; font-size: 0.8125rem; font-weight: 650; } .ds-hold { background: #c42b21; color: #ffffff; } .ds-dispense h2 { margin: 0; padding: 10px 20px 8px; font-size: 1.875rem; font-weight: 800; font-stretch: 72%; letter-spacing: -0.015em; line-height: 1.2; } .ds-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid #17201d; } .ds-fields div { padding: 6px 12px 8px 20px; border-left: 1px solid #93a29d; } .ds-fields div:first-child { border-left: 0; } .ds-fields dt { font-size: 0.75rem; color: #4b5753; font-weight: 600; } .ds-fields dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-fields s { color: #4b5753; font-weight: 600; }"
+    },
+    {
+      "name": "Label Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "One changed package in the list: severity mark, name over path, versions, sticker cells. Selected rows take a green outline.",
+      "html": "<div class=\"ds-row is-selected\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><polygon points=\"8,1.2 15.2,14.6 0.8,14.6\" fill=\"#17201d\"/></svg><span class=\"ds-name\"><b>body-parser</b><small>via express</small></span><span class=\"ds-change\"><b>1.19.0 → 1.20.3</b><small>Upgraded</small></span></div>",
+      "css": ".ds-row { font-family: var(--font, 'Archivo Variable', 'Archivo', system-ui, sans-serif); display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 0 14px; min-height: 58px; background: #ffffff; color: #17201d; border-bottom: 1px solid #f3f6f5; cursor: pointer; } .ds-row:hover { background: #f3f6f5; } .ds-row.is-selected { background: #eef5f2; outline: 1.5px solid #0b5a46; outline-offset: -1.5px; } .ds-name, .ds-change { display: grid; } .ds-name b { font-weight: 750; } .ds-name small, .ds-change small { font-size: 0.8125rem; color: #4b5753; } .ds-name small { font-stretch: 72%; } .ds-change { justify-items: end; } .ds-change b { font-weight: 600; font-stretch: 72%; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dispensing Counter",
+    "overview": "Every version a lockfile change brings in is handled like a prescription at a pharmacy counter. Each changed package is a white label on a cool grey counter, printed with its name, its strength (the new version), the version it replaces, who supplied it and when. Signals are auxiliary warning stickers fixed to that label, one family of signal per sticker colour. A deep pharmacy-green rail runs across the top like the dispensary's shelf edge, and the same green prints the band at the head of the label being inspected.\n\nThe system is dense and quiet. Most labels in a real change are routine, and routine labels are ink on white with empty sticker cells, so the few stickered labels carry the colour on the screen. Depth is one soft panel shadow; stickers are flat stock. A single variable family, Archivo, does all the work by changing width: condensed for the verdict word, narrow for stickers, versions and package names in the inspector, normal width for interface text.\n\nThe build refuses the security dashboard's wall of red and green badges and score gauges. There is no green \"pass\" badge, no score, no gradient fill on any mark.",
+    "keyCharacteristics": [
+      "White label stock on a cool counter grey, under a deep green rail.",
+      "A fixed sticker column: six cells in a fixed order, a filled sticker when a check fires, unprinted stock when it ran clean, a dash when it could not run.",
+      "Sticker colours belong to signal families and to nothing else; red belongs to holding a version back.",
+      "Severity also reads through shape: octagon, triangle, dot, nothing.",
+      "One typeface across widths, tabular figures for versions and dates.",
+      "Old values sit struck through beside new ones in the same registration."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Rule",
+        "body": "Each sticker colour belongs to one family of signal. Never use yellow, orange, magenta or blue as decoration, as a category colour or as a status for something that is not that signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is a Decision Rule",
+        "body": "Hold Red marks holding a version back and nothing else: not errors, not warnings, not decoration, and never a step on a severity scale. Errors print in Script Print.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Routine Rule",
+        "body": "A routine label is ink on white with empty stock in every cell. Full colour appears only where a check fired at review or block level; a note prints on white with a coloured edge.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hierarchy comes from width, weight and size inside Archivo. Do not add a second display or text face; monospace is reserved for literal code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any version, date or count that may sit above another uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Cell Rule",
+        "body": "A sticker always sits in its own column, in the same position on every row, whether or not it fired. Never collapse empty cells or reorder them by what fired.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Stickers are flat printed colour. No shadow, glow, gradient or bevel on a sticker or severity mark.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rectangular Stock Rule",
+        "body": "Stickers are rectangles with small corners (3px in the interface, 1.5 units on the 10 by 7 sticker in the logo). Only a blocking sticker departs from that, by clipping its corners.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every signal a fixed cell in the order advisory, script, publisher, provenance, age, origin.",
+      "Do show a cleared check as unprinted stock with a 1px Blank stroke, and a check that could not run as a dash.",
+      "Do pair every severity colour with a shape: octagon, triangle, dot, or clipped corners on a blocking sticker.",
+      "Do print old values struck through beside new ones, in the same row or field.",
+      "Do set versions, dates and counts in narrow tabular figures.",
+      "Do keep routine labels in the list under a divider row that counts them."
+    ],
+    "donts": [
+      "Don't use a sticker colour for anything other than its signal family (Script Print for error text is the one exception), or Hold Red for anything other than holding a version back.",
+      "Don't add shadows, gradients or glows to stickers, marks or the rail.",
+      "Don't round stickers into pills or circles.",
+      "Don't add pass or fail badges, score gauges or green \"safe\" marks; a routine label is simply clean.",
+      "Don't add a second typeface outside literal code.",
+      "Don't fade stickers in or out; motion is a single stamp per report and nothing under reduced motion.",
+      "Don't print error messages in red; errors use Script Print."
+    ]
+  }
+}
