@@ -1,0 +1,48 @@
+:root {
+  /* The dispensing counter and the label stock on it. */
+  --counter: #e6ecea;
+  --label: #ffffff;
+  --ink: #17201d;
+  --ink-2: #4b5753;
+  --ink-3: #6c7975;
+  --rule: #c5d0cc;
+  --rule-strong: #93a29d;
+  --tint: #f3f6f5;
+
+  /* The pharmacy rail. */
+  --rail: #0b5a46;
+  --rail-deep: #084535;
+  --rail-ink: #f1f7f4;
+  --rail-ink-2: #b9d6cc;
+  --rail-line: #2c7764;
+
+  /* Auxiliary sticker stock: each colour belongs to one family of signal. */
+  --age: #ffd23f;        /* yellow: how old */
+  --age-ink: #2b2300;
+  --script: #f5902b;     /* orange: runs code on install */
+  --script-ink: #2d1700;
+  --publisher: #c2185b;  /* magenta: who published it, and how */
+  --publisher-ink: #ffffff;
+  --advisory: #1f6fb2;   /* sky blue: known advisories */
+  --advisory-ink: #ffffff;
+  --origin: #17201d;     /* black: where it came from */
+  --origin-ink: #ffffff;
+  --block: #c42b21;      /* red: hold it back. Used for nothing else. */
+  --block-ink: #ffffff;
+  --go: #0b5a46;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --narrow: 72%;
+  --condensed: 62%;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: 1.875rem;
+
+  --radius: 6px;
+  --radius-sticker: 999px;
+  --shadow: 0 1px 2px rgb(23 32 29 / 0.08), 0 4px 12px rgb(23 32 29 / 0.06);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
