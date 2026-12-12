@@ -1,8 +1,10 @@
 """The cache on Postgres (Neon in production). One table of small JSON documents."""
 
+import contextlib
 import json
 from typing import Any
 
+from psycopg import errors
 from psycopg.types.json import Jsonb
 from psycopg_pool import AsyncConnectionPool
 
@@ -37,7 +39,10 @@ class PostgresCache:
     async def open(self) -> None:
         await self._pool.open(wait=True, timeout=30)
         async with self._pool.connection() as conn:
-            await conn.execute(SCHEMA)
+            # In production the table is created once by the database owner and the API's
+            # role can only read and write rows (docs/adr/0005).
+            with contextlib.suppress(errors.InsufficientPrivilege):
+                await conn.execute(SCHEMA)
             await conn.execute(
                 "delete from graft_cache where fetched_at < now() - make_interval(days => %s)",
                 (KEEP_DAYS,),
