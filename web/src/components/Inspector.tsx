@@ -1,5 +1,5 @@
 import { ChevronRight, ExternalLink } from 'lucide-react'
-import { date, dateTime, hijackLine, KIND_WORDS, scripts, versions } from '../lib/format'
+import { date, dateTime, hijackLine, KIND_WORDS, scripts } from '../lib/format'
 import type { Advisory, Change, VersionFacts } from '../lib/types'
 import { Copy } from './Copy'
 import { LEVEL_WORDS, LevelMark } from './LevelMark'
@@ -51,21 +51,41 @@ export function Inspector({ change }: { change: Change | null }) {
     .sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level))
   const good = c.signals.filter((s) => s.level === 'good')
   const comparing = c.compared_with && c.after && c.facts.after
-  const diffCommand = c.before && c.after ? `npm diff --diff=${c.name}@${c.before} --diff=${c.name}@${c.after}` : null
+  const diffCommand =
+    c.before && c.after ? `npm diff --diff=${c.name}@${c.before} --diff=${c.name}@${c.after}` : null
 
   return (
     <article className="inspector-body" aria-labelledby="inspected-name">
       <header className="dispense">
-        <div className="dispense-title">
-          <LevelMark level={c.level} size={18} />
-          <h2 id="inspected-name">{c.name}</h2>
+        <div className="label-band">
+          <span className="band-level">
+            {c.level !== 'good' && <LevelMark level={c.level} size={14} />}
+            {LEVEL_WORDS[c.level]}
+          </span>
+          <span>
+            {KIND_WORDS[c.kind]}
+            {c.dev ? ', dev dependency' : ''}
+          </span>
         </div>
-        <p className="dispense-meta">
-          <span className="ver">{versions(c)}</span>
-          <span>{KIND_WORDS[c.kind]}</span>
-          <span>{LEVEL_WORDS[c.level]}</span>
-          {c.dev && <span>Dev dependency</span>}
-        </p>
+        <h2 id="inspected-name">{c.name}</h2>
+        <dl className="label-fields">
+          <div>
+            <dt>Strength</dt>
+            <dd className="ver">{c.after ?? 'none'}</dd>
+          </div>
+          <div>
+            <dt>Replaces</dt>
+            <dd className="ver">{c.before ? <s>{c.before}</s> : c.kind === 'removed' ? '' : 'nothing'}</dd>
+          </div>
+          <div>
+            <dt>Supplied by</dt>
+            <dd>{c.facts.after?.publisher ?? (c.source !== 'registry' ? c.source : 'unknown')}</dd>
+          </div>
+          <div>
+            <dt>Dated</dt>
+            <dd>{date(c.facts.after?.time)}</dd>
+          </div>
+        </dl>
         <nav className="why" aria-label="Why it's installed">
           <span className="why-label">Installed because</span>
           {c.path.length <= 1 ? (
@@ -111,7 +131,9 @@ export function Inspector({ change }: { change: Change | null }) {
           <table className="registration">
             <thead>
               <tr>
-                <th scope="col"><span className="visually-hidden">Fact</span></th>
+                <th scope="col">
+                  <span className="visually-hidden">Fact</span>
+                </th>
                 <th scope="col">{c.compared_with}</th>
                 <th scope="col">{c.after}</th>
               </tr>
@@ -122,8 +144,12 @@ export function Inspector({ change }: { change: Change | null }) {
                 return (
                   <tr key={r.label} className={changed ? 'is-changed' : undefined}>
                     <th scope="row">{r.label}</th>
-                    <td className={changed ? 'was' : undefined}>{r.pre ? <code>{r.before}</code> : r.before}</td>
-                    <td className={changed ? 'now' : undefined}>{r.pre ? <code>{r.after}</code> : r.after}</td>
+                    <td className={changed ? 'was' : undefined}>
+                      {r.pre ? <code>{r.before}</code> : r.before}
+                    </td>
+                    <td className={changed ? 'now' : undefined}>
+                      {r.pre ? <code>{r.after}</code> : r.after}
+                    </td>
                   </tr>
                 )
               })}
@@ -135,11 +161,18 @@ export function Inspector({ change }: { change: Change | null }) {
         <section className="block-section">
           <h3>This version</h3>
           <dl className="facts">
-            <dt>Publisher</dt><dd>{c.facts.after.publisher ?? 'unknown'}</dd>
-            <dt>Published</dt><dd>{dateTime(c.facts.after.time)}</dd>
-            <dt>Build record</dt><dd>{trust(c.facts.after)}</dd>
-            <dt>Install scripts</dt><dd><code>{scripts(c.facts.after.scripts)}</code></dd>
-            <dt>Package created</dt><dd>{date(c.facts.created)}</dd>
+            <dt>Publisher</dt>
+            <dd>{c.facts.after.publisher ?? 'unknown'}</dd>
+            <dt>Published</dt>
+            <dd>{dateTime(c.facts.after.time)}</dd>
+            <dt>Build record</dt>
+            <dd>{trust(c.facts.after)}</dd>
+            <dt>Install scripts</dt>
+            <dd>
+              <code>{scripts(c.facts.after.scripts)}</code>
+            </dd>
+            <dt>Package created</dt>
+            <dd>{date(c.facts.created)}</dd>
           </dl>
         </section>
       )}
@@ -148,15 +181,24 @@ export function Inspector({ change }: { change: Change | null }) {
         <section className="block-section">
           <h3>Advisories</h3>
           <ul className="advisories">
-            {c.advisories.map((a) => <AdvisoryItem key={a.id} advisory={a} />)}
-            {c.fixed_advisories.map((a) => <AdvisoryItem key={a.id} advisory={a} fixed />)}
+            {c.advisories.map((a) => (
+              <AdvisoryItem key={a.id} advisory={a} />
+            ))}
+            {c.fixed_advisories.map((a) => (
+              <AdvisoryItem key={a.id} advisory={a} fixed />
+            ))}
           </ul>
         </section>
       )}
 
       {good.length > 0 && (
         <ul className="good-list">
-          {good.map((s, i) => <li key={i}>{s.title}{s.detail ? `: ${s.detail}` : ''}</li>)}
+          {good.map((s, i) => (
+            <li key={i}>
+              {s.title}
+              {s.detail ? `: ${s.detail}` : ''}
+            </li>
+          ))}
         </ul>
       )}
 
@@ -183,10 +225,16 @@ export function Inspector({ change }: { change: Change | null }) {
 function AdvisoryItem({ advisory: a, fixed }: { advisory: Advisory; fixed?: boolean }) {
   return (
     <li className={fixed ? 'is-fixed' : undefined}>
-      <a href={a.url} target="_blank" rel="noreferrer">{a.id}</a>{' '}
+      <a href={a.url} target="_blank" rel="noreferrer">
+        {a.id}
+      </a>{' '}
       <span className="severity">{fixed ? 'Fixed by this change' : a.severity.toLowerCase()}</span>
       <p>{a.summary}</p>
-      {!fixed && <p className="fixed-in">{a.fixed.length ? `Fixed in ${a.fixed.join(', ')}` : 'No fixed version yet'}</p>}
+      {!fixed && (
+        <p className="fixed-in">
+          {a.fixed.length ? `Fixed in ${a.fixed.join(', ')}` : 'No fixed version yet'}
+        </p>
+      )}
     </li>
   )
 }

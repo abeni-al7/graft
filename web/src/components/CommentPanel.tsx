@@ -53,14 +53,16 @@ export function CommentPanel({ report }: { report: Report }) {
           <Copy text={table} label="Copy Markdown" />
         </div>
         <pre className="markdown">{table}</pre>
-        <p className="hint">The same table <code>graft diff --format markdown</code> prints in CI.</p>
+        <p className="hint">
+          The same table <code>graft diff --format markdown</code> prints in CI.
+        </p>
       </section>
 
       <section className="block-section">
         <h3>Draft a written review with Gemini</h3>
         <p className="hint">
-          Optional. Uses your own Gemini key, sent from this browser straight to Google; Graft never
-          sees it. Gemini gets only the findings above, never the lockfile.
+          Optional. Uses your own Gemini key, sent from this browser straight to Google; Graft never sees it.
+          Gemini gets only the findings above, never the lockfile.
         </p>
         <div className="key-row">
           <label className="field">
@@ -82,18 +84,24 @@ export function CommentPanel({ report }: { report: Report }) {
           <PenLine size={15} aria-hidden="true" />
           {running ? 'Drafting…' : draft ? 'Draft again' : 'Draft review'}
         </button>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
         {draft && (
           <div className="draft">
             <div className="section-head">
               <h4>Draft</h4>
               {!running && <Copy text={draft} label="Copy draft" />}
             </div>
-            <div className="draft-text" aria-live="polite">{draft}</div>
+            <div className="draft-text" aria-live="polite">
+              {draft}
+            </div>
             {extras.length > 0 && (
               <p className="warning">
-                The draft mentions {extras.map((x) => `“${x}”`).join(', ')}, which Graft didn’t
-                report. Remove {extras.length === 1 ? 'it' : 'them'} before posting.
+                The draft mentions {extras.map((x) => `“${x}”`).join(', ')}, which Graft didn’t report. Remove{' '}
+                {extras.length === 1 ? 'it' : 'them'} before posting.
               </p>
             )}
           </div>

@@ -1,5 +1,10 @@
 import {
-  BadgeX, Hourglass, PackageX, ShieldExclamationPoint, SquareTerminal, UserRoundPen,
+  BadgeX,
+  Hourglass,
+  PackageX,
+  ShieldExclamationPoint,
+  SquareTerminal,
+  UserRoundPen,
   type LucideIcon,
 } from 'lucide-react'
 import type { Cell, Change, Level, Signal } from '../lib/types'
@@ -11,6 +16,15 @@ export const CELL_ICON: Record<Cell, LucideIcon> = {
   provenance: BadgeX,
   age: Hourglass,
   origin: PackageX,
+}
+
+export const CELL_SHORT: Record<Cell, string> = {
+  advisory: 'Adv.',
+  script: 'Script',
+  publisher: 'Publ.',
+  provenance: 'Prov.',
+  age: 'Age',
+  origin: 'Origin',
 }
 
 export const CELL_WORDS: Record<Cell, string> = {
@@ -59,14 +73,18 @@ export function CellMark({ change, cell }: { change: Change; cell: Cell }) {
 export function Sticker({ signal }: { signal: Signal }) {
   const cell = signal.cell === 'other' ? null : signal.cell
   const Icon = cell ? CELL_ICON[cell] : null
-  const tone = signal.level === 'block' ? 'blocking' : cell ?? 'plain'
+  const tone = signal.level === 'block' ? 'blocking' : (cell ?? 'plain')
   // A note is printed on white with a coloured edge; only review and block
   // levels get the full colour, so routine labels stay quiet.
   const quiet = signal.level === 'note' || signal.level === 'good'
   return (
     <span className={`sticker-label sticker-${tone}${quiet ? ' is-note' : ''}`}>
-      {Icon && <Icon size={15} strokeWidth={2.25} aria-hidden="true" />}
-      {signal.title}
+      {Icon && (
+        <span className="pict">
+          <Icon size={15} strokeWidth={2.25} aria-hidden="true" />
+        </span>
+      )}
+      <span className="words">{signal.title}</span>
     </span>
   )
 }

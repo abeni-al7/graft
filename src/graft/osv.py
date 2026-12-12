@@ -103,8 +103,9 @@ def reduce_advisory(data: dict[str, Any]) -> dict[str, Any]:
             continue
         for version_range in affected.get("ranges") or []:
             for event in version_range.get("events") or []:
-                if "fixed" in event:
-                    fixed.setdefault(package.get("name"), []).append(str(event["fixed"]))
+                versions = fixed.setdefault(package.get("name"), [])
+                if "fixed" in event and str(event["fixed"]) not in versions:
+                    versions.append(str(event["fixed"]))
     malicious = advisory_id.startswith("MAL-")
     return {
         "id": advisory_id,

@@ -71,7 +71,9 @@ export async function fetchPullRequest(url: string, preferred?: string): Promise
   const files = await github<FileJson[]>(`/repos/${owner}/${repo}/pulls/${number}/files?per_page=100`)
   const lockfiles = files.filter((f) => isLockfile(f.filename) && f.status !== 'removed')
   if (lockfiles.length === 0) {
-    throw new GitHubError('This pull request doesn’t change a package-lock.json, pnpm-lock.yaml or yarn.lock.')
+    throw new GitHubError(
+      'This pull request doesn’t change a package-lock.json, pnpm-lock.yaml or yarn.lock.',
+    )
   }
   const chosen = lockfiles.find((f) => f.filename === preferred) ?? lockfiles[0]!
   if (!pull.head.repo) throw new GitHubError('The branch for this pull request was deleted.')

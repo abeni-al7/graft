@@ -7,6 +7,7 @@
   --ink-3: #6c7975;
   --rule: #c5d0cc;
   --rule-strong: #93a29d;
+  --blank: #7f8c88;      /* outlines of empty sticker cells: 3.5:1 on white */
   --tint: #f3f6f5;
 
   /* The pharmacy rail. */
@@ -21,7 +22,7 @@
   --age-ink: #2b2300;
   --script: #f5902b;     /* orange: runs code on install */
   --script-ink: #2d1700;
-  --publisher: #c2185b;  /* magenta: who published it, and how */
+  --publisher: #a8177e;  /* magenta: who published it, and how */
   --publisher-ink: #ffffff;
   --advisory: #1f6fb2;   /* sky blue: known advisories */
   --advisory-ink: #ffffff;
@@ -42,7 +43,7 @@
   --step-3: 1.875rem;
 
   --radius: 6px;
-  --radius-sticker: 999px;
+  --radius-sticker: 3px;
   --shadow: 0 1px 2px rgb(23 32 29 / 0.08), 0 4px 12px rgb(23 32 29 / 0.06);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

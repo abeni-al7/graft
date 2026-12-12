@@ -91,3 +91,14 @@ def test_pack_round_trips():
     summary = reduce_document("router", io.BytesIO(json.dumps(document("router")).encode()))
     summary["versions"]["1.1.0"].update(trusted=True, scripts={"install": "node-gyp rebuild"})
     assert unpack(json.loads(json.dumps(pack(summary)))) == summary
+
+
+def test_fixed_versions_are_listed_once():
+    from graft.osv import reduce_advisory
+
+    ranges = [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "5.4.21"}]}]
+    data = {
+        "id": "GHSA-x",
+        "affected": [{"package": {"ecosystem": "npm", "name": "vite"}, "ranges": ranges}] * 3,
+    }
+    assert reduce_advisory(data)["fixed"] == {"vite": ["5.4.21"]}

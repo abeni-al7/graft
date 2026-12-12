@@ -48,59 +48,76 @@ export function App() {
     setTab('evidence')
   }, [])
 
-  const openExample = useCallback(async (id: string) => {
-    const example = await loadExample(id)
-    if (!example) return
-    abort.current?.abort()
-    setStatus(null)
-    setError(null)
-    setExampleId(id)
-    setInputs({ head: example.head, base: example.base })
-    setSource({ kind: 'example', title: example.title, about: example.about, fixture: example.fixture })
-    show(example.report)
-    history.replaceState(null, '', `#example=${id}`)
-  }, [show])
-
-  const run = useCallback(async (
-    head: LockfileInput, base: LockfileInput | null, nextSource: Source,
-  ) => {
-    abort.current?.abort()
-    const controller = new AbortController()
-    abort.current = controller
-    setError(null)
-    setStatus({ phase: 'review', progress: null })
-    try {
-      const result = await requestReview(head, base, (progress) => setStatus({ phase: 'review', progress }), controller.signal)
-      setInputs({ head, base })
-      setSource(nextSource)
-      setExampleId(nextSource.kind === 'example' ? exampleId : '')
-      show(result)
-    } catch (e) {
-      if ((e as Error).name === 'AbortError') return
-      setError(e instanceof ReviewError ? e.message : 'The review failed. Try again.')
-    } finally {
-      if (abort.current === controller) setStatus(null)
-    }
-  }, [show, exampleId])
-
-  const reviewPull = useCallback(async (url: string) => {
-    if (!parsePullUrl(url)) {
-      setError('Paste a link like https://github.com/owner/repo/pull/123.')
-      return
-    }
-    setError(null)
-    setStatus({ phase: 'github' })
-    try {
-      const pr = await fetchPullRequest(url)
-      history.replaceState(null, '', `?pr=${encodeURIComponent(url.trim())}`)
-      await run(pr.head, pr.base, {
-        kind: 'pr', repo: pr.repo, number: pr.number, title: pr.title, url: url.trim(), path: pr.path,
-      })
-    } catch (e) {
+  const openExample = useCallback(
+    async (id: string) => {
+      const example = await loadExample(id)
+      if (!example) return
+      abort.current?.abort()
       setStatus(null)
-      setError(e instanceof GitHubError ? e.message : "Couldn't read the pull request from GitHub.")
-    }
-  }, [run])
+      setError(null)
+      setExampleId(id)
+      setInputs({ head: example.head, base: example.base })
+      setSource({ kind: 'example', title: example.title, about: example.about, fixture: example.fixture })
+      show(example.report)
+      history.replaceState(null, '', `#example=${id}`)
+    },
+    [show],
+  )
+
+  const run = useCallback(
+    async (head: LockfileInput, base: LockfileInput | null, nextSource: Source) => {
+      abort.current?.abort()
+      const controller = new AbortController()
+      abort.current = controller
+      setError(null)
+      setStatus({ phase: 'review', progress: null })
+      try {
+        const result = await requestReview(
+          head,
+          base,
+          (progress) => setStatus({ phase: 'review', progress }),
+          controller.signal,
+        )
+        setInputs({ head, base })
+        setSource(nextSource)
+        setExampleId(nextSource.kind === 'example' ? exampleId : '')
+        show(result)
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return
+        setError(e instanceof ReviewError ? e.message : 'The review failed. Try again.')
+      } finally {
+        if (abort.current === controller) setStatus(null)
+      }
+    },
+    [show, exampleId],
+  )
+
+  const reviewPull = useCallback(
+    async (url: string) => {
+      if (!parsePullUrl(url)) {
+        setError('Paste a link like https://github.com/owner/repo/pull/123.')
+        return
+      }
+      setError(null)
+      setStatus({ phase: 'github' })
+      try {
+        const pr = await fetchPullRequest(url)
+        history.replaceState(null, '', `?pr=${encodeURIComponent(url.trim())}`)
+        await run(pr.head, pr.base, {
+          kind: 'pr',
+          repo: pr.repo,
+          number: pr.number,
+          title: pr.title,
+          url: url.trim(),
+          path: pr.path,
+        })
+      } catch (e) {
+        setStatus(null)
+        setError(e instanceof GitHubError ? e.message : "Couldn't read the pull request from GitHub.")
+      }
+    },
+    [run],
+  )
 
   // First load: a pull request from the address, an example named in the hash, or the default example.
   useEffect(() => {
@@ -166,13 +183,21 @@ export function App() {
             onClick={() => setComparing((v) => !v)}
           >
             <FileDiff size={16} aria-hidden="true" />
-            <span>Compare<span className="compare-word"> files</span></span>
+            <span>
+              Compare<span className="compare-word"> files</span>
+            </span>
           </button>
           <label className="example-select">
             <span className="visually-hidden">Open an example</span>
             <select value={exampleId} onChange={(e) => e.target.value && openExample(e.target.value)}>
-              <option value="" disabled>Examples</option>
-              {EXAMPLE_IDS.map((id) => <option key={id} value={id}>{EXAMPLE_TITLES[id]}</option>)}
+              <option value="" disabled>
+                Examples
+              </option>
+              {EXAMPLE_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {EXAMPLE_TITLES[id]}
+                </option>
+              ))}
             </select>
           </label>
         </div>
@@ -196,7 +221,11 @@ export function App() {
         source={source}
         status={status}
         error={error}
-        onRunLive={() => inputs && source && run(inputs.head, inputs.base, source.kind === 'example' ? { ...source, live: true } : source)}
+        onRunLive={() =>
+          inputs &&
+          source &&
+          run(inputs.head, inputs.base, source.kind === 'example' ? { ...source, live: true } : source)
+        }
       />
 
       <main className={`work${busy ? ' is-busy' : ''}`}>

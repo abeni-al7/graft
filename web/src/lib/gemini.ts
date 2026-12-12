@@ -22,7 +22,12 @@ export function saveKey(key: string, remember: boolean) {
 export class GeminiError extends Error {}
 
 /** Streams the answer, calling onText with the full text so far. */
-export async function generate(key: string, prompt: string, onText: (text: string) => void, signal?: AbortSignal): Promise<string> {
+export async function generate(
+  key: string,
+  prompt: string,
+  onText: (text: string) => void,
+  signal?: AbortSignal,
+): Promise<string> {
   let res: Response
   try {
     res = await fetch(ENDPOINT, {
@@ -31,16 +36,22 @@ export async function generate(key: string, prompt: string, onText: (text: strin
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'low' } },
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 2048,
+          thinkingConfig: { thinkingLevel: 'low' },
+        },
       }),
     })
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e
     throw new GeminiError('Could not reach Gemini. Check your connection and try again.')
   }
-  if (res.status === 400 || res.status === 401 || res.status === 403) throw new GeminiError('Gemini rejected the key. Check it in Google AI Studio and paste it again.')
+  if (res.status === 400 || res.status === 401 || res.status === 403)
+    throw new GeminiError('Gemini rejected the key. Check it in Google AI Studio and paste it again.')
   if (res.status === 429) throw new GeminiError('Gemini rate limit reached. Wait a minute and try again.')
-  if (!res.ok || !res.body) throw new GeminiError(`Gemini returned an error (${res.status}). Try again shortly.`)
+  if (!res.ok || !res.body)
+    throw new GeminiError(`Gemini returned an error (${res.status}). Try again shortly.`)
 
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
   let buffer = ''
@@ -66,9 +77,11 @@ export function chunkText(json: string): string {
   try {
     const body = JSON.parse(json)
     const parts: { text?: string; thought?: boolean }[] = body?.candidates?.[0]?.content?.parts ?? []
-    return parts.filter((p) => !p.thought).map((p) => p.text ?? '').join('')
+    return parts
+      .filter((p) => !p.thought)
+      .map((p) => p.text ?? '')
+      .join('')
   } catch {
     return ''
   }
 }
-

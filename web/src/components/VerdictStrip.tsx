@@ -37,9 +37,10 @@ function statusText(status: NonNullable<Props['status']>): string {
 }
 
 export function VerdictStrip({ report, source, status, error, onRunLive }: Props) {
-  const progress = status?.phase === 'review' && status.progress?.phase === 'registry' && status.progress.total
-    ? status.progress.done / status.progress.total
-    : null
+  const progress =
+    status?.phase === 'review' && status.progress?.phase === 'registry' && status.progress.total
+      ? status.progress.done / status.progress.total
+      : null
 
   return (
     <section className={`verdict${report ? ` verdict-${report.verdict}` : ''}`} aria-live="polite">
@@ -60,14 +61,24 @@ export function VerdictStrip({ report, source, status, error, onRunLive }: Props
         {status ? (
           <div className="status">
             <p>{statusText(status)}</p>
-            <div className="meter" role="progressbar" aria-label="Review progress"
-              aria-valuemin={0} aria-valuemax={100}
-              aria-valuenow={progress === null ? undefined : Math.round(progress * 100)}>
-              <span style={{ transform: `scaleX(${progress ?? 0.08})` }} className={progress === null ? 'is-waiting' : ''} />
+            <div
+              className="meter"
+              role="progressbar"
+              aria-label="Review progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress === null ? undefined : Math.round(progress * 100)}
+            >
+              <span
+                style={{ transform: `scaleX(${progress ?? 0.08})` }}
+                className={progress === null ? 'is-waiting' : ''}
+              />
             </div>
           </div>
         ) : error ? (
-          <p className="error"><TriangleExclamationPoint size={16} aria-hidden="true" /> {error}</p>
+          <p className="error">
+            <TriangleExclamationPoint size={16} aria-hidden="true" /> {error}
+          </p>
         ) : source ? (
           <SourceLine source={source} report={report} onRunLive={onRunLive} />
         ) : null}
@@ -76,17 +87,30 @@ export function VerdictStrip({ report, source, status, error, onRunLive }: Props
   )
 }
 
-function SourceLine({ source, report, onRunLive }: { source: Source; report: Report | null; onRunLive: () => void }) {
+function SourceLine({
+  source,
+  report,
+  onRunLive,
+}: {
+  source: Source
+  report: Report | null
+  onRunLive: () => void
+}) {
   if (source.kind === 'example') {
     return (
       <div className="source">
         <p>
           <strong>Example: {source.title}.</strong>{' '}
-          {source.fixture
-            ? 'A fixture with made-up packages; registry data invented to match the 2025 account takeovers.'
-            : source.live
-              ? `Reviewed live against the registry and OSV at ${time(report?.generated_at)}.`
-              : `Real registry data, saved with the site on ${date(report?.generated_at)}.`}
+          {source.fixture ? (
+            'A fixture with made-up packages; registry data invented to match the 2025 account takeovers.'
+          ) : source.live ? (
+            `Reviewed live against the registry and OSV at ${time(report?.generated_at)}.`
+          ) : (
+            <>
+              Real registry data, saved with the site on{' '}
+              <span className="nowrap">{date(report?.generated_at)}</span>.
+            </>
+          )}
         </p>
         {!source.fixture && !source.live && (
           <button type="button" className="button-quiet" onClick={onRunLive}>
@@ -100,7 +124,9 @@ function SourceLine({ source, report, onRunLive }: { source: Source; report: Rep
     return (
       <div className="source">
         <p>
-          <a href={source.url} target="_blank" rel="noreferrer">{source.repo} #{source.number}</a>{' '}
+          <a href={source.url} target="_blank" rel="noreferrer">
+            {source.repo} #{source.number}
+          </a>{' '}
           {source.title}. <span className="source-path">{source.path}</span>
         </p>
       </div>
@@ -108,7 +134,11 @@ function SourceLine({ source, report, onRunLive }: { source: Source; report: Rep
   }
   return (
     <div className="source">
-      <p>{source.base ? `${source.base || 'pasted'} compared with ${source.head || 'pasted'}` : `Every package in ${source.head || 'the pasted lockfile'}`}</p>
+      <p>
+        {source.base
+          ? `${source.base || 'pasted'} compared with ${source.head || 'pasted'}`
+          : `Every package in ${source.head || 'the pasted lockfile'}`}
+      </p>
     </div>
   )
 }

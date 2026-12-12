@@ -34,8 +34,14 @@ export function markdown(r: Report): string {
   if (rows.length) {
     out.push("| | Package | Change | Why it's here | What to check |", '|---|---|---|---|---|')
     for (const c of rows) {
-      const via = c.path.slice(0, -1).map((p) => `\`${p}\``).join(' > ') || 'direct dependency'
-      const what = checks(c).map((x) => x.replaceAll('|', '\\|')).join('<br>')
+      const via =
+        c.path
+          .slice(0, -1)
+          .map((p) => `\`${p}\``)
+          .join(' > ') || 'direct dependency'
+      const what = checks(c)
+        .map((x) => x.replaceAll('|', '\\|'))
+        .join('<br>')
       out.push(`| ${MARK[c.level]} | \`${c.name}\` | ${change(c)} | ${via} | ${what} |`)
     }
     out.push('')
@@ -51,9 +57,7 @@ export function commentPrompt(r: Report): string {
     change: change(c),
     why_installed: c.path.join(' > '),
     hijack_pattern: c.reasons,
-    signals: c.signals
-      .filter((s) => s.level !== 'good')
-      .map((s) => `${s.level}: ${s.title}. ${s.detail}`),
+    signals: c.signals.filter((s) => s.level !== 'good').map((s) => `${s.level}: ${s.title}. ${s.detail}`),
   }))
   return `You are helping an engineer review a pull request that changes a JavaScript lockfile.
 A tool called Graft has already checked every new package version against the npm registry and
@@ -80,7 +84,9 @@ ${JSON.stringify(findings, null, 2)}
 // so the reviewer can delete it before posting.
 export function unsupportedClaims(r: Report, draft: string): string[] {
   const names = new Set(flagged(r).flatMap((c) => [c.name, ...c.path]))
-  const ids = new Set(r.changes.flatMap((c) => [...c.advisories, ...c.fixed_advisories].flatMap((a) => [a.id, ...a.aliases])))
+  const ids = new Set(
+    r.changes.flatMap((c) => [...c.advisories, ...c.fixed_advisories].flatMap((a) => [a.id, ...a.aliases])),
+  )
   const versionsSeen = new Set(r.changes.flatMap((c) => [c.before, c.after].filter(Boolean) as string[]))
   const extra = new Set<string>()
   for (const match of draft.matchAll(/`([^`\n]+)`/g)) {

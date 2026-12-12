@@ -21,8 +21,8 @@ export function ComparePanel({ onReview, onClose, busy }: Props) {
         </button>
       </div>
       <p className="hint">
-        package-lock.json, pnpm-lock.yaml or yarn.lock. Leave the first one empty to check every
-        package in a single lockfile.
+        package-lock.json, pnpm-lock.yaml or yarn.lock. Leave the first one empty to check every package in a
+        single lockfile.
       </p>
       <div className="drops">
         <Drop label="Before the change" optional value={base} onChange={setBase} />
@@ -40,7 +40,12 @@ export function ComparePanel({ onReview, onClose, busy }: Props) {
   )
 }
 
-function Drop({ label, optional, value, onChange }: {
+function Drop({
+  label,
+  optional,
+  value,
+  onChange,
+}: {
   label: string
   optional?: boolean
   value: LockfileInput | null
@@ -56,16 +61,28 @@ function Drop({ label, optional, value, onChange }: {
   return (
     <div
       className={`drop${over ? ' is-over' : ''}${value ? ' is-filled' : ''}`}
-      onDragOver={(e: DragEvent) => { e.preventDefault(); setOver(true) }}
+      onDragOver={(e: DragEvent) => {
+        e.preventDefault()
+        setOver(true)
+      }}
       onDragLeave={() => setOver(false)}
-      onDrop={(e: DragEvent) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files[0]) }}
+      onDrop={(e: DragEvent) => {
+        e.preventDefault()
+        setOver(false)
+        take(e.dataTransfer.files[0])
+      }}
     >
-      <span className="drop-label">{label}{optional && <span className="optional"> (optional)</span>}</span>
+      <span className="drop-label">
+        {label}
+        {optional && <span className="optional"> (optional)</span>}
+      </span>
       {value ? (
         <div className="drop-file">
           <span>{value.name}</span>
           <span className="drop-size">{Math.max(1, Math.round(value.text.length / 1024))} KB</span>
-          <button type="button" className="link" onClick={() => onChange(null)}>Remove</button>
+          <button type="button" className="link" onClick={() => onChange(null)}>
+            Remove
+          </button>
         </div>
       ) : pasting ? (
         <textarea
@@ -81,7 +98,9 @@ function Drop({ label, optional, value, onChange }: {
             <input type="file" className="visually-hidden" onChange={(e) => take(e.target.files?.[0])} />
           </label>
           <span>or drop it here, or</span>
-          <button type="button" className="link" onClick={() => setPasting(true)}>paste it</button>
+          <button type="button" className="link" onClick={() => setPasting(true)}>
+            paste it
+          </button>
         </div>
       )}
     </div>
