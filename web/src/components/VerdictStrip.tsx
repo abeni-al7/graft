@@ -1,11 +1,11 @@
 import { Play, TriangleExclamationPoint } from 'lucide-react'
 import type { Progress } from '../lib/api'
-import { date, plural } from '../lib/format'
+import { date, plural, time } from '../lib/format'
 import type { Report } from '../lib/types'
 import { LevelMark } from './LevelMark'
 
 export type Source =
-  | { kind: 'example'; title: string; about: string; fixture: boolean }
+  | { kind: 'example'; title: string; about: string; fixture: boolean; live?: boolean }
   | { kind: 'pr'; repo: string; number: number; title: string; url: string; path: string }
   | { kind: 'files'; head: string; base: string | null }
 
@@ -84,9 +84,11 @@ function SourceLine({ source, report, onRunLive }: { source: Source; report: Rep
           <strong>Example: {source.title}.</strong>{' '}
           {source.fixture
             ? 'A fixture with made-up packages; registry data invented to match the 2025 account takeovers.'
-            : `Real registry data, reviewed ${date(report?.generated_at)}.`}
+            : source.live
+              ? `Reviewed live against the registry and OSV at ${time(report?.generated_at)}.`
+              : `Real registry data, saved with the site on ${date(report?.generated_at)}.`}
         </p>
-        {!source.fixture && (
+        {!source.fixture && !source.live && (
           <button type="button" className="button-quiet" onClick={onRunLive}>
             <Play size={14} aria-hidden="true" /> Run again live
           </button>

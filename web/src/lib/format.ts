@@ -43,3 +43,11 @@ export function scripts(s: Record<string, string> | undefined): string {
   const entries = Object.entries(s ?? {})
   return entries.length ? entries.map(([k, v]) => `${k}: ${v}`).join('\n') : 'none'
 }
+
+const TIME = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' })
+
+export function time(iso: string | null | undefined): string {
+  if (!iso) return 'an unknown time'
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? 'an unknown time' : TIME.format(d)
+}

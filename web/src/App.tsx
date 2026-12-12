@@ -196,7 +196,7 @@ export function App() {
         source={source}
         status={status}
         error={error}
-        onRunLive={() => inputs && source && run(inputs.head, inputs.base, source)}
+        onRunLive={() => inputs && source && run(inputs.head, inputs.base, source.kind === 'example' ? { ...source, live: true } : source)}
       />
 
       <main className={`work${busy ? ' is-busy' : ''}`}>
