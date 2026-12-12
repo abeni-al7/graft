@@ -28,25 +28,24 @@ class Osv:
 
     async def advisories(self, keys: list[PackageKey]) -> dict[PackageKey, list[dict[str, Any]]]:
         """Advisories that affect each name@version."""
-        ids_by_key: dict[PackageKey, list[str]] = {}
-        unknown: list[PackageKey] = []
-        for key in keys:
-            cached = await self._cache.get("osv-query", str(key), QUERY_MAX_AGE)
-            if cached is None:
-                unknown.append(key)
-            else:
-                ids_by_key[key] = cached
+        cached = await self._cache.get_many("osv-query", [str(k) for k in keys], QUERY_MAX_AGE)
+        ids_by_key: dict[PackageKey, list[str]] = {
+            k: cached[str(k)] for k in keys if str(k) in cached
+        }
+        unknown = [k for k in keys if str(k) not in cached]
         for start in range(0, len(unknown), BATCH):
             chunk = unknown[start : start + BATCH]
             found = await self._query(chunk)
-            for key, ids in zip(chunk, found, strict=True):
-                ids_by_key[key] = ids
-                await self._cache.put("osv-query", str(key), ids)
+            ids_by_key.update(zip(chunk, found, strict=True))
+            await self._cache.put_many(
+                "osv-query", {str(k): ids for k, ids in zip(chunk, found, strict=True)}
+            )
 
         all_ids = sorted({i for ids in ids_by_key.values() for i in ids})
-        details = dict(
-            zip(all_ids, await asyncio.gather(*map(self._advisory, all_ids)), strict=True)
-        )
+        details = await self._cache.get_many("osv-advisory", all_ids, ADVISORY_MAX_AGE)
+        missing = [i for i in all_ids if i not in details]
+        fetched = await asyncio.gather(*map(self._fetch_advisory, missing))
+        details.update(zip(missing, fetched, strict=True))
         return {
             key: [_for_package(details[i], key.name) for i in ids if details[i] is not None]
             for key, ids in ids_by_key.items()
@@ -81,10 +80,7 @@ class Osv:
             pending = next_pending
         return results
 
-    async def _advisory(self, advisory_id: str) -> dict[str, Any] | None:
-        cached = await self._cache.get("osv-advisory", advisory_id, ADVISORY_MAX_AGE)
-        if cached is not None:
-            return cached
+    async def _fetch_advisory(self, advisory_id: str) -> dict[str, Any] | None:
         async with self._limit:
             try:
                 response = await self._client.get(OSV_URL + "vulns/" + advisory_id)

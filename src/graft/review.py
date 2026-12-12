@@ -13,6 +13,12 @@ from .registry import Registry, RegistryError
 from .signals import CELLS, LEVELS, Checked, check
 
 REPORT_VERSION = 1
+
+
+class TooLarge(Exception):
+    """The review is bigger than the caller allows. The message is safe to show to users."""
+
+
 Progress = Callable[[str, int, int], Awaitable[None] | None]
 
 
@@ -25,11 +31,17 @@ async def review(
     base_name: str = "",
     now: datetime | None = None,
     progress: Progress | None = None,
+    max_lookups: int | None = None,
 ) -> dict[str, Any]:
-    """Review head against base (or audit head alone). Raises LockfileError on bad input."""
+    """Review head against base (or audit head alone).
+
+    Raises LockfileError on input Graft can't read, and TooLarge when the review would need
+    more than max_lookups registry lookups.
+    """
     now = now or datetime.now(UTC)
-    head = lockfiles.parse(head_text, head_name)
-    base = lockfiles.parse(base_text, base_name) if base_text else None
+    # Parsing a large lockfile takes a while; keep it off the event loop.
+    head = await asyncio.to_thread(lockfiles.parse, head_text, head_name)
+    base = await asyncio.to_thread(lockfiles.parse, base_text, base_name) if base_text else None
     changes = compare(base, head)
     introduced = [c for c in changes if c.after is not None]
     errors: list[str] = []
@@ -46,6 +58,11 @@ async def review(
         if change.source == "registry":
             wanted = needs.setdefault(change.name, set())
             wanted.update(v for v in (change.after, change.compared_with) if v)
+    if max_lookups is not None and len(needs) > max_lookups:
+        raise TooLarge(
+            f"This review needs {len(needs)} registry lookups; the hosted version stops at "
+            f"{max_lookups}. Run the graft CLI for a review this size."
+        )
     summaries: dict[str, dict | None] = {}
     failures: dict[str, str] = {}
     done = 0

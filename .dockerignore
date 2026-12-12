@@ -1,0 +1,8 @@
+.venv
+web
+docs
+tests
+.impeccable
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
