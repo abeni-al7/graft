@@ -59,7 +59,7 @@ export function CellMark({ change, cell }: { change: Change; cell: Cell }) {
       </span>
     )
   }
-  const blocking = cellLevel(change, cell) === 'block'
+  const blocking = cellLevel(change, cell) === 'block' || (change.blocking ?? []).includes(cell)
   return (
     <span className="cell" aria-hidden="true">
       <span className={`sticker sticker-${cell}${blocking ? ' sticker-blocking' : ''}`}>

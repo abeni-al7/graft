@@ -32,6 +32,13 @@ export function LabelList({ report, selected, onSelect, busy }: Props) {
   const listRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => setFilter('all'), [report])
+  // Stickers stamp into their cells once per report, not on every selection.
+  const [fresh, setFresh] = useState(true)
+  useEffect(() => {
+    setFresh(true)
+    const t = window.setTimeout(() => setFresh(false), 1300)
+    return () => window.clearTimeout(t)
+  }, [report])
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -129,7 +136,7 @@ export function LabelList({ report, selected, onSelect, busy }: Props) {
           <div
             ref={listRef}
             key={report.generated_at}
-            className="label-list"
+            className={`label-list${fresh ? ' is-fresh' : ''}`}
             role="listbox"
             tabIndex={0}
             aria-label="Changed packages, worst first"

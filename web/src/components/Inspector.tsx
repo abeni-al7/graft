@@ -57,7 +57,7 @@ export function Inspector({ change }: { change: Change | null }) {
   return (
     <article className="inspector-body" aria-labelledby="inspected-name">
       <header className="dispense">
-        <div className="label-band">
+        <div className={`label-band${c.level === 'block' ? ' is-hold' : ''}`}>
           <span className="band-level">
             {c.level !== 'good' && <LevelMark level={c.level} size={14} />}
             {LEVEL_WORDS[c.level]}

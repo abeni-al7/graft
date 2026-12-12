@@ -180,6 +180,7 @@ def _change_dict(item: Checked) -> dict[str, Any]:
         "path": c.path,
         "level": item.level,
         "reasons": item.reasons,
+        "blocking": sorted(item.blocking),
         "signals": [s.to_dict() for s in item.signals],
         "cells": item.cells,
         "facts": item.facts,

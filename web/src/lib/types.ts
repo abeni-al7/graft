@@ -43,6 +43,7 @@ export interface Change {
   path: string[]
   level: Level
   reasons: string[]
+  blocking?: Cell[]
   signals: Signal[]
   cells: Record<Cell, CellState>
   facts: {

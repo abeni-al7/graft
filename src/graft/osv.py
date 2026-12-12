@@ -11,6 +11,8 @@ from .model import PackageKey
 
 OSV_URL = "https://api.osv.dev/v1/"
 BATCH = 1000
+# Bump the version when the reduced form changes, so old cached copies are not served.
+ADVISORY_KIND = "osv-advisory:2"
 QUERY_MAX_AGE = 6 * 3600
 ADVISORY_MAX_AGE = 24 * 3600
 SEVERITIES = ("CRITICAL", "HIGH", "MODERATE", "LOW")
@@ -42,7 +44,7 @@ class Osv:
             )
 
         all_ids = sorted({i for ids in ids_by_key.values() for i in ids})
-        details = await self._cache.get_many("osv-advisory", all_ids, ADVISORY_MAX_AGE)
+        details = await self._cache.get_many(ADVISORY_KIND, all_ids, ADVISORY_MAX_AGE)
         missing = [i for i in all_ids if i not in details]
         fetched = await asyncio.gather(*map(self._fetch_advisory, missing))
         details.update(zip(missing, fetched, strict=True))
@@ -89,7 +91,7 @@ class Osv:
         if response.status_code != 200:
             return None
         reduced = reduce_advisory(response.json())
-        await self._cache.put("osv-advisory", advisory_id, reduced)
+        await self._cache.put(ADVISORY_KIND, advisory_id, reduced)
         return reduced
 
 

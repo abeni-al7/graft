@@ -70,6 +70,7 @@ def test_hijacked_release_is_blocked_with_every_signal_named():
         "Provenance dropped and a new install script",
         "A version only hours old that runs a new install script",
     ]
+    assert result.blocking == {"script", "provenance", "age"}
 
 
 def test_routine_patch_is_quiet():

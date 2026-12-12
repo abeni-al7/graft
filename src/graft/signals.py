@@ -39,6 +39,7 @@ class Checked:
     signals: list[Signal] = field(default_factory=list)
     # Signal combinations that escalated the level to block, in plain words.
     reasons: list[str] = field(default_factory=list)
+    blocking: set[str] = field(default_factory=set)  # cells that formed those combinations
     cells: dict[str, str] = field(default_factory=dict)  # cell -> fired, clear, unchecked
     facts: dict[str, Any] = field(default_factory=dict)
     advisories: list[dict[str, Any]] = field(default_factory=list)
@@ -311,6 +312,7 @@ def _finish(result: Checked) -> Checked:
     for cells, reason in COMBINATIONS:
         if cells <= fired:
             result.reasons.append(reason)
+            result.blocking |= cells
             level = "block"
     result.level = level
     return result

@@ -197,7 +197,7 @@ p, li { text-wrap: pretty; }
 .label-row.is-selected { background: #eef5f2; outline: 1.5px solid var(--rail); outline-offset: -1.5px; }
 .level-row-good .pkg, .level-row-note .pkg { font-weight: 550; }
 .col-name { display: grid; min-width: 0; }
-.pkg { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pkg { font-weight: 750; overflow-wrap: break-word; min-width: 0; }
 .via { font-size: var(--step--1); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-stretch: var(--narrow); }
 .tag { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--rule-strong); border-radius: 3px; font-size: 0.6875rem; line-height: 1.4; color: var(--ink-2); }
 .col-change { display: grid; justify-items: end; text-align: right; }
@@ -218,15 +218,16 @@ p, li { text-wrap: pretty; }
 .sticker {
   display: inline-grid; place-items: center; width: 30px; height: 21px; border-radius: var(--radius-sticker);
 }
-.sticker-hollow { width: 30px; height: 21px; border-radius: var(--radius-sticker); border: 1.25px solid var(--blank); }
+/* Unprinted sticker stock: a light 1px stroke on a pale fill, lighter than any fired sticker. */
+.sticker-hollow { width: 30px; height: 21px; border-radius: var(--radius-sticker); border: 1px solid var(--blank); background: var(--stock); }
 .cell-none::after { content: ''; width: 8px; height: 1.5px; background: var(--blank); }
 /* A blocking sticker changes shape as well as colour: clipped corners, like the octagon mark. */
 .sticker.sticker-blocking {
   background: var(--block); color: var(--block-ink);
   clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
-.label-list .sticker { animation: stamp 420ms var(--ease) both; animation-delay: calc(var(--row, 0) * 28ms); }
-@keyframes stamp { from { transform: translateY(-5px) rotate(-6deg) scale(1.15); opacity: 0; } to { transform: none; opacity: 1; } }
+.label-list.is-fresh .sticker { animation: stamp 420ms var(--ease) both; animation-delay: calc(var(--row, 0) * 28ms); }
+@keyframes stamp { from { transform: translateY(-5px) rotate(-6deg) scale(1.15); } to { transform: none; } }
 .sticker-advisory, .sticker-label.sticker-advisory { background: var(--advisory); color: var(--advisory-ink); }
 .sticker-script, .sticker-label.sticker-script { background: var(--script); color: var(--script-ink); }
 .sticker-publisher, .sticker-provenance, .sticker-label.sticker-publisher, .sticker-label.sticker-provenance { background: var(--publisher); color: var(--publisher-ink); }
@@ -250,6 +251,8 @@ p, li { text-wrap: pretty; }
   background: var(--rail); color: var(--rail-ink); font-size: var(--step--1); font-weight: 650;
 }
 .band-level { display: inline-flex; align-items: center; gap: 6px; }
+.label-band.is-hold { background: var(--block); color: var(--block-ink); }
+.label-band.is-hold .level-mark, .label-band.is-hold svg { fill: var(--block-ink); color: var(--block-ink); }
 .band-level .level-review, .band-level .level-note { fill: var(--rail-ink); }
 .dispense h2 {
   padding: 10px 20px 8px; font-size: var(--step-3); font-weight: 800; font-stretch: var(--narrow);
@@ -259,7 +262,7 @@ p, li { text-wrap: pretty; }
 .label-fields div { padding: 6px 12px 8px 20px; border-left: 1px solid var(--rule-strong); min-width: 0; }
 .label-fields div:first-child { border-left: 0; }
 .label-fields dt { font-size: 0.75rem; color: var(--ink-2); font-weight: 600; }
-.label-fields dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label-fields dd { margin: 0; font-weight: 700; overflow-wrap: break-word; }
 .label-fields s { color: var(--ink-2); font-weight: 600; }
 .dispense .why { padding: 8px 20px 10px; border-top: 1px solid var(--rule); margin-top: 0; }
 .why { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--step--1); margin-top: 4px; }
@@ -352,6 +355,9 @@ p, li { text-wrap: pretty; }
   .sticker, .sticker-hollow { width: 28px; }
   .cell-word { display: none; }
   .cell-short { display: block; }
+  .label-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .label-fields div:nth-child(3) { border-left: 0; border-top: 1px solid var(--rule-strong); }
+  .label-fields div:nth-child(4) { border-top: 1px solid var(--rule-strong); }
 }
 @media (max-width: 900px) {
   .rail { flex-wrap: wrap; gap: 10px 12px; padding: 10px 14px; }
@@ -371,9 +377,6 @@ p, li { text-wrap: pretty; }
   .col-cells { grid-template-columns: repeat(6, 28px); }
   .cell-short { display: none; }
   .cell-legend { display: block; }
-  .label-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .label-fields div:nth-child(3) { border-left: 0; border-top: 1px solid var(--rule-strong); }
-  .label-fields div:nth-child(4) { border-top: 1px solid var(--rule-strong); }
   .cell { width: 28px; height: 22px; }
   .sticker, .sticker-hollow { width: 24px; height: 18px; }
   .sticker svg { width: 12px; height: 12px; }

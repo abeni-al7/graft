@@ -7,7 +7,8 @@
   --ink-3: #6c7975;
   --rule: #c5d0cc;
   --rule-strong: #93a29d;
-  --blank: #7f8c88;      /* outlines of empty sticker cells: 3.5:1 on white */
+  --blank: #7f8c88;      /* outlines of empty sticker cells: 3.5:1 on white, 3.2:1 on the selected tint */
+  --stock: #f1f5f3;      /* fill of an empty sticker cell */
   --tint: #f3f6f5;
 
   /* The pharmacy rail. */
