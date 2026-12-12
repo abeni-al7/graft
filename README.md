@@ -30,7 +30,7 @@ Graft also shows the chain of dependencies that pulls each new package in, the f
 ## In CI
 
 ```sh
-uvx --from 'git+https://github.com/abeni-al7/cool-proj#subdirectory=projects/graft' graft \
+uvx --from 'git+https://github.com/abeni-al7/graft' graft \
   diff base/package-lock.json package-lock.json --fail-on block --format markdown
 ```
 
